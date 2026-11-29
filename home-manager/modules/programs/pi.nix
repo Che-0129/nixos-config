@@ -46,6 +46,7 @@
       - Do not discard unrelated user changes
     '';
     settings = {
+      contextPrune.enabled = true;
       enabledModels = [
         "openai-codex/gpt-6*"
         "deepseek/deepseek-v4.1-flash-1017:batch"
@@ -56,11 +57,13 @@
       defaultModel = "gpt-6.2-astra";
       defaultThinkingLevel = "low";
       packages = [
-        "git:github.com/microsoft/TokenEconomizer"
         "npm:@juicesharp/rpiv-ask-user-question"
         "npm:oh-my-tutor"
+        "npm:pi-antiloop"
         "npm:pi-cache-optimizer"
+        "npm:pi-condense"
         "npm:pi-hashline-edit-pro"
+        "npm:pi-hermes-memory"
         "npm:pi-permission-system"
         "npm:pi-subagents"
         "npm:pi-web-access"
@@ -83,7 +86,6 @@
           maxTasks = 6;
         };
       };
-      tuiMode = "regular";
     };
   };
   home.file.".pi/agent/pi-permissions.jsonc".text = builtins.toJSON {
