@@ -1,13 +1,7 @@
 {
   networking = {
-    useNetworkd = true;
-    wireless.iwd = {
-      enable = true;
-      settings = {
-        Network.EnableIPv6 = true;
-        Settings.AutoConnect = true;
-      };
-    };
+    useDHCP = false;
+    wireless.iwd.enable = true;
   };
   systemd.network = {
     enable = true;
