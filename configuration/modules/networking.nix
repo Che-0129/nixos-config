@@ -1,6 +1,5 @@
 {
   networking = {
-    hostName = "NixOS";
     useNetworkd = true;
     wireless.iwd = {
       enable = true;

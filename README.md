@@ -16,8 +16,8 @@ nmtui
 
 ## インストール
 ```bash
-nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- -f github:Che-0129/nixos-config#NixOS -m destroy,format,mount --yes-wipe-all-disks
-nixos-install --flake github:Che-0129/nixos-config#NixOS --no-root-passwd
+nix --experimental-features "nix-command flakes" run github:nix-community/disko/latest -- -f github:Che-0129/nixos-config#nixos -m destroy,format,mount --yes-wipe-all-disks
+nixos-install --flake github:Che-0129/nixos-config#nixos --no-root-passwd
 ```
 
 ## rootのパスワードを設定したら`poweroff`で電源を切り、USBメモリを取り外して起動
