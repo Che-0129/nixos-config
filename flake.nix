@@ -22,17 +22,11 @@
     nixosConfigurations.nixos = inputs.nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
-        ./configuration/configuration.nix
+        ./configuration.nix
         ./disko.nix
         inputs.disko.nixosModules.disko
         inputs.home-manager.nixosModules.home-manager {
-          home-manager = {
-            useGlobalPkgs = true;
-            useUserPackages = true;
-            users.che = ./home-manager/home-manager.nix;
-            extraSpecialArgs = { inherit inputs; };
-            backupFileExtension = "hm-backup";
-          };
+          home-manager.extraSpecialArgs = { inherit inputs; };
         }
       ];
     };
