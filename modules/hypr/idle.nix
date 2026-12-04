@@ -1,19 +1,19 @@
 {
-  home-manager.services = {
-    hypridle = {
+  home-manager = { pkgs, ... }: {
+    services.hypridle = {
       enable = true;
       settings = {
         general = {
           lock_cmd = "pidof hyprlock || hyprlock";
-          before_sleep_cmd = "playerctl pause ; loginctl lock-session";
+          before_sleep_cmd = "${pkgs.playerctl}/bin/playerctl pause ; loginctl lock-session";
           after_sleep_cmd = "hyprctl dispatch dpms on";
           unlock_cmd = "hyprctl dispatch focuswindow activewindow";
         };
         listener = [
           {
             timeout = 530;
-            on-timeout = "brightnessctl -s set 10";
-            on-resume = "brightnessctl -r";
+            on-timeout = "${pkgs.brightnessctl}/bin/brightnessctl -s set 10";
+            on-resume = "${pkgs.brightnessctl}/bin/brightnessctl -r";
           }
           {
             timeout = 600;
@@ -31,6 +31,5 @@
         ];
       };
     };
-    playerctld.enable = true;
   };
 }
