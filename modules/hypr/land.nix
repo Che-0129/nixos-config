@@ -128,15 +128,10 @@
             }
           ];
         }];
-        layer_rule = [
-          {
-            match.namespace = "hyprpaper";
-            animation = "fade";
-          }
-          {
-            match.namespace = "selection";
-            animation = "fade";
-          }
+        layer_rule = [{
+          match.namespace = "selection";
+          animation = "fade";
+        }];
       };
     };
   };
