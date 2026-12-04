@@ -8,7 +8,6 @@
       payload-dumper-go
       qmk
       telegram-desktop
-      trash-cli
       unzip
       vlc
       wl-clipboard
