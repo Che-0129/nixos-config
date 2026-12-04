@@ -61,6 +61,7 @@
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:oh-my-tutor"
           "npm:pi-antiloop"
+          "npm:pi-btw"
           "npm:pi-cache-optimizer"
           "npm:pi-condense"
           "npm:pi-hashline-edit-pro"
