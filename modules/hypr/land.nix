@@ -80,7 +80,6 @@
           { _args = [ "SUPER + slash" (lib.generators.mkLuaInline "hl.dsp.layout('colresize all 1.0')") ]; }
           { _args = [ "SUPER + mouse:272" (lib.generators.mkLuaInline "hl.dsp.window.drag()") { mouse = true; } ]; }
           { _args = [ "SUPER + mouse:273" (lib.generators.mkLuaInline "hl.dsp.window.resize()") { mouse = true; } ]; }
-          { _args = [ "SUPER + W" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('hyprosd --clock')") ]; }
         ];
         device = [
           {
@@ -138,11 +137,6 @@
             match.namespace = "selection";
             animation = "fade";
           }
-          {
-            match.namespace = "hyprosd";
-            animation = "slide, top";
-          }
-        ];
       };
     };
   };
