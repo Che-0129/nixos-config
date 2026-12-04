@@ -12,9 +12,5 @@
       sd = "systemctl poweroff";
       cl = "clear && ls";
     };
-      function nh
-        systemd-inhibit --what=sleep -- nh $argv
-      end
-    '';
   };
 }

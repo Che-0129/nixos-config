@@ -8,4 +8,9 @@
     };
     flake = "/home/che/.nixos-config";
   };
+  home-manager.programs.fish.shellInit = ''
+    function nh
+      systemd-inhibit --what=sleep -- nh $argv
+    end
+  '';
 }
