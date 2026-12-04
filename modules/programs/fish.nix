@@ -10,8 +10,6 @@
       dls = "cd ~/Downloads && ls";
       rb = "systemctl reboot";
       sd = "systemctl poweroff";
-      less = "bat --theme Nord -p";
-      cat = "bat --theme Nord -pp";
       cl = "clear && ls";
     };
       function nh
