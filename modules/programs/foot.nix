@@ -1,5 +1,5 @@
 {
-  home-manager = { pkgs, ... }: {
+  home-manager = { pkgs, lib, ... }: {
     programs.foot = {
       enable = true;
       settings = {
@@ -19,5 +19,6 @@
         };
       };
     };
+    wayland.windowManager.hyprland.settings.bind = [{ _args = [ "SUPER + C" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('foot')") ]; }];
   };
 }

@@ -1,5 +1,5 @@
 {
-  home-manager = { pkgs, ... }: {
+  home-manager = { pkgs, lib, ... }: {
     programs.firefox = {
       enable = true;
       languagePacks = [ "ja" ];
@@ -95,5 +95,9 @@
         '';
       };
     };
+    wayland.windowManager.hyprland.settings.bind = [
+      { _args = [ "SUPER + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox')") ]; }
+      { _args = [ "SUPER + SHIFT + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox --private-window')") ]; }
+    ];
   };
 }

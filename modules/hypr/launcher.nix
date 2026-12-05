@@ -1,5 +1,5 @@
 {
-  home-manager = {
+  home-manager = { lib, ... }: {
     services.hyprlauncher = {
       enable = true;
       settings = {
@@ -7,6 +7,7 @@
         ui.window_size = "600 400";
       };
     };
+    wayland.windowManager.hyprland.settings.bind = [{ _args = [ "SUPER + space" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('hyprlauncher')") ]; }];
     xdg.desktopEntries = {
       "nvim" = {
         name = "Neovim";
