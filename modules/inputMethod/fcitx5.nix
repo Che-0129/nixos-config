@@ -4,7 +4,6 @@
       enable = true;
       fcitx5 = {
         addons = with pkgs; [
-          (callPackage ./fcitx5-arc-dark-theme.nix {})
           fcitx5-mozc-ut
         ];
         settings = {
@@ -41,6 +40,7 @@
             };
             GroupOrder."0" = "Default";
           };
+        addons = [ (inputs.fcitx5-arc-dark-theme.lib.mkPackage pkgs) ];
         };
         waylandFrontend = true;
       };
