@@ -9,12 +9,12 @@ let
     (pkgs.fetchurl {
       url = "https://phabricator.services.mozilla.com/D326385?download=true";
       name = "D326385.patch";
-      hash = "sha256-hXjARSNljFqLAZ5QWe3cZCYgYQK/oEzaosfbp6WPXBY=";
+      hash = "sha256-wBtZUghYV7Y2C2caBRFlVZHbdKVkkWIMPpZV8UunTIw=";
     })
     (pkgs.fetchurl {
       url = "https://phabricator.services.mozilla.com/D328732?download=true";
       name = "D328732.patch";
-      hash = "sha256-YEtA1LsrMmc8HBbdusjX3+5UWpBQjuMr1UlIUYpaSD0=";
+      hash = "sha256-IKTYap8SWIDzd+YmW2dqXrck2Q68ozvOkl81eh5MDP0=";
     })
   ];
 
@@ -76,7 +76,7 @@ let
       for p in ${toString patches}; do
         echo "=== applying $p ==="
         filterdiff -i "*nsContextMenu.sys.mjs" "$p" \
-          | patch --no-backup-if-mismatch -r "$WORK/rejects.rej" "$TARGET" || true
+          | patch --no-backup-if-mismatch --fuzz=4 -r "$WORK/rejects.rej" "$TARGET" || true
         if [ -s "$WORK/rejects.rej" ]; then
           echo "--- rejected hunks from $p ---"
           cat "$WORK/rejects.rej"
