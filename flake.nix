@@ -13,6 +13,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       url = "github:nix-community/nixvim";
     };
+    firefox-nightly.url = "github:nix-community/flake-firefox-nightly";
     fcitx5-arc-dark-theme.url = "github:Che-0129/fcitx5-arc-dark-theme";
     disko = {
       inputs.nixpkgs.follows = "nixpkgs";

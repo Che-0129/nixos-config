@@ -1,9 +1,8 @@
 {
-  home-manager = { pkgs, lib, ... }: {
+  home-manager = { inputs, pkgs, lib, ... }: {
     programs.firefox = {
       enable = true;
-      languagePacks = [ "ja" ];
-      package = import ./firefox-translate-ctx.nix { inherit pkgs; };
+      package = inputs.firefox-nightly.packages.${pkgs.stdenv.hostPlatform.system}.firefox-nightly-bin;
       policies = {
         ExtensionSettings = {
           "arc-dark-theme@afnankhan" = {
@@ -13,6 +12,10 @@
           "enhancerforyoutube@maximerf.addons.mozilla.org" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/enhancer-for-youtube/latest.xpi";
             installation_mode = "normal_installed";
+          };
+          "langpack-ja@firefox.mozilla.org" = {
+            installation_mode = "normal_installed";
+            install_url = "https://archive.mozilla.org/pub/firefox/nightly/latest-mozilla-central-l10n/linux-x86_64/xpi/firefox-164.0a1.ja.langpack.xpi";
           };
           "uBlock0@raymondhill.net" = {
             install_url = "https://addons.mozilla.org/firefox/downloads/latest/ublock-origin/latest.xpi";
@@ -43,9 +46,9 @@
         };
         settings = {
           "browser.ai.control.sidebarChatbot" = "blocked";
+          "browser.mini-window.enabled" = false;
           "browser.newtabpage.activity-stream.nova.enabled" = false;
           "browser.newtabpage.activity-stream.showSponsored" = false;
-          "browser.nova.enabled" = false;
           "browser.tabs.closeWindowWithLastTab" = false;
           "browser.tabs.groups.enabled" = false;
           "browser.tabs.splitView.enabled" = false;
@@ -65,6 +68,13 @@
           "ui.key.menuAccessKeyFocuses" = false;
         };
         userChrome = ''
+          :root {
+            --color-accent-primary: #5294e2 !important;
+            --button-background-color-active: #5294e259 !important;
+            --button-background-color-hover: #5294e240 !important;
+            --button-background-color-primary-active: #5294e299 !important;
+            --button-background-color-primary-hover: #5294e280 !important;
+          }
           .buttons-wrapper {
             height: 0 !important;
             min-height: 0 !important;
@@ -86,18 +96,20 @@
 
         '';
         userContent = ''
-          .personalizeButtonWrapper { display: none; }
-          @-moz-document url-prefix("about:newtab"), url-prefix("about:home") {
-            .top-site-outer a:focus .tile {
-              outline: 2px solid #5294e2 !important;
-            }
+          :root {
+            --color-accent-primary: #5294e2 !important;
+            --button-background-color-active: #5294e259 !important;
+            --button-background-color-hover: #5294e240 !important;
+            --button-background-color-primary-active: #5294e299 !important;
+            --button-background-color-primary-hover: #5294e280 !important;
           }
+          .personalizeButtonWrapper { display: none; }
         '';
       };
     };
     wayland.windowManager.hyprland.settings.bind = [
-      { _args = [ "SUPER + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox')") ]; }
-      { _args = [ "SUPER + SHIFT + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox --private-window')") ]; }
+      { _args = [ "SUPER + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox-nightly')") ]; }
+      { _args = [ "SUPER + SHIFT + D" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('firefox-nightly --private-window')") ]; }
     ];
   };
 }
