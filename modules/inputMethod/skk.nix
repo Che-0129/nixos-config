@@ -37,8 +37,8 @@
       };
     };
     xdg.dataFile."fcitx5/skk/dictionary_list".text = ''
-      type=file,file=${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L,mode=readonly
       type=file,file=$FCITX_CONFIG_DIR/skk/user.dict,mode=readwrite
+      type=file,file=${pkgs.skkDictionaries.l}/share/skk/SKK-JISYO.L,mode=readonly
     '';
   };
   nixos.nixpkgs.overlays = [
