@@ -50,7 +50,7 @@
           };
         };
         bind = [
-          { _args = [ "SUPER + P" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('${pkgs.slurp}/bin/slurp | ${pkgs.grim}/bin/grim -g - ~/Downloads/Screenshot_$(date +%Y-%m-%d%H%M).png')") ]; }
+          { _args = [ "SUPER + P" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('${pkgs.slurp}/bin/slurp | ${pkgs.grim}/bin/grim -g - ~/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d%H%M).png')") ]; }
           { _args = [ "XF86AudioLowerVolume" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-')") ]; }
           { _args = [ "XF86AudioRaiseVolume" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+')") ]; }
           { _args = [ "XF86AudioMute" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('wpctl set-mute @DEFAULT_SINK@ toggle')") ]; }
@@ -128,5 +128,6 @@
         }];
       };
     };
+    systemd.user.tmpfiles.rules = [ "d %h/Pictures/Screenshots 0700 - - m:1h" ];
   };
 }
