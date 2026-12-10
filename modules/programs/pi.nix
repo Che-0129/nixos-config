@@ -49,15 +49,15 @@
       settings = {
         contextPrune.enabled = true;
         enabledModels = [
-          "openai-codex/gpt-6*"
-          "deepseek/deepseek-v4.1-flash-1017:batch"
-          "anthropic/claude-haiku-5.5:batch"
+          "deepseek/deepseek-v4.1-flash-1214"
+          "anthropic/claude-haiku-5.5"
           "nvidia/nemotron-3.5-super-vl:free"
         ];
-        defaultProvider = "openai-codex";
-        defaultModel = "gpt-6.2-astra";
+        defaultProvider = "openrouter";
+        defaultModel = "deepseek/deepseek-v4.1-flash-1214";
         defaultThinkingLevel = "low";
         packages = [
+          "git:github.com/Che-0129/yajusen-pi"
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:oh-my-tutor"
           "npm:pi-antiloop"
@@ -77,7 +77,7 @@
             scout.advertise = true;
             worker.advertise = true;
           };
-          defaultModel = "openai-codex/gpt-6-luna";
+          defaultModel = "nvidia/nemotron-3.5-super-vl:free";
           defaultThinking = "off";
           defaultSubagentContext = "fresh";
           globalConcurrencyLimit = 3;
