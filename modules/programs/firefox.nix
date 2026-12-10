@@ -47,7 +47,6 @@
         settings = {
           "browser.ai.control.sidebarChatbot" = "blocked";
           "browser.mini-window.enabled" = false;
-          "browser.newtabpage.activity-stream.nova.enabled" = false;
           "browser.newtabpage.activity-stream.showSponsored" = false;
           "browser.tabs.closeWindowWithLastTab" = false;
           "browser.tabs.groups.enabled" = false;
@@ -61,6 +60,7 @@
           "font.name.sans-serif.ja" = "Noto Sans CJK JP";
           "intl.locale.requested" = "ja";
           "middlemouse.paste" = false;
+          "screenshots.browser.component.enabled" = false;
           "sidebar.main.tools" = null;
           "sidebar.verticalTabs" = true;
           "sidebar.visibility" = "never";
