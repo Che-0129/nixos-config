@@ -1,5 +1,11 @@
 {
-  nixos.environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+  nixos = {
+    environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
+    systemd.user = {
+      timers.systemd-tmpfiles-clean.timerConfig.OnCalendar = "hourly";
+      tmpfiles.rules = [ "d %h/Pictures/Screenshots 0700 - - m:1h" ];
+    };
+  };
   home-manager = { pkgs, lib, ... }:{
     programs.fish.loginShellInit = ''start-hyprland'';
     wayland.windowManager.hyprland = {
@@ -128,6 +134,5 @@
         }];
       };
     };
-    systemd.user.tmpfiles.rules = [ "d %h/Pictures/Screenshots 0700 - - m:1h" ];
   };
 }
