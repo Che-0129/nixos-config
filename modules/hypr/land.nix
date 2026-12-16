@@ -132,6 +132,10 @@
           match.namespace = "selection";
           animation = "fade";
         }];
+        window_rule = [{
+          match.initial_title = "Smithay";
+          scrolling_width = 1.0;
+        }];
       };
     };
   };
