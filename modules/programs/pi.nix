@@ -47,10 +47,15 @@
         - Do not discard unrelated user changes
       '';
       settings = {
-        contextPrune.enabled = true;
+        contextPrune = {
+          enabled = true;
+          summarizerModel = "openrouter/nvidia/nemotron-3.5-super-vl:free";
+        };
         enabledModels = [
           "deepseek/deepseek-v4.1-flash-1214"
+          "z-ai/glm-5.3-flash"
           "anthropic/claude-haiku-5.5"
+          "openai/gpt-6-luna-pro"
           "nvidia/nemotron-3.5-super-vl:free"
         ];
         defaultProvider = "openrouter";
@@ -70,6 +75,7 @@
           "npm:pi-subagents"
           "npm:pi-web-access"
         ];
+        showHardwareCursor = true;
         subagents = {
           agentOverrides = {
             researcher.advertise = true;
