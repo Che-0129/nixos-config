@@ -1,9 +1,9 @@
 {
   nixos = {
     environment.pathsToLink = [ "/share/applications" "/share/xdg-desktop-portal" ];
-    systemd.user = {
-      timers.systemd-tmpfiles-clean.timerConfig.OnCalendar = "hourly";
-      tmpfiles.rules = [ "d %h/Pictures/Screenshots 0700 - - m:1h" ];
+    systemd = {
+      timers.systemd-tmpfiles-clean.timerConfig.OnCalendar = "*:0/15";
+      tmpfiles.rules = [ "d /home/che/Pictures/Screenshots 0700 - - m:1h" ];
     };
   };
   home-manager = { pkgs, lib, ... }:{
