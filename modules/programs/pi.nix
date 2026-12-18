@@ -49,20 +49,19 @@
       settings = {
         contextPrune = {
           enabled = true;
-          summarizerModel = "openrouter/nvidia/nemotron-3.5-super-vl:free";
+          summarizerModel = "openrouter/~z-ai/glm-latest:free";
         };
         enabledModels = [
           "deepseek/deepseek-v4.1-flash-1214"
           "z-ai/glm-5.3-flash"
           "anthropic/claude-haiku-5.5"
           "openai/gpt-6-luna-pro"
-          "nvidia/nemotron-3.5-super-vl:free"
+          "~z-ai/glm-latest:free"
         ];
         defaultProvider = "openrouter";
         defaultModel = "deepseek/deepseek-v4.1-flash-1214";
         defaultThinkingLevel = "low";
         packages = [
-          "git:github.com/Che-0129/yajusen-pi"
           "npm:@juicesharp/rpiv-ask-user-question"
           "npm:oh-my-tutor"
           "npm:pi-antiloop"
@@ -83,16 +82,9 @@
             scout.advertise = true;
             worker.advertise = true;
           };
-          defaultModel = "nvidia/nemotron-3.5-super-vl:free";
-          defaultThinking = "off";
-          defaultSubagentContext = "fresh";
-          globalConcurrencyLimit = 3;
+          defaultModel = "openrouter/~z-ai/glm-latest:free";
+          defaultThinking = "low";
           maxThinking = "high";
-          maxSubagentDepth = 1;
-          parallel = {
-            concurrency = 3;
-            maxTasks = 6;
-          };
         };
       };
     };
