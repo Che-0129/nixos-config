@@ -1,4 +1,5 @@
 {
+  nixos.programs.dconf.enable = true;
   home-manager = { pkgs, ... }: {
     gtk = {
       enable = true;
