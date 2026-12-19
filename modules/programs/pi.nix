@@ -49,14 +49,14 @@
       settings = {
         contextPrune = {
           enabled = true;
-          summarizerModel = "openrouter/~z-ai/glm-latest:free";
+          summarizerModel = "openrouter/nvidia/nemotron-3.5-super-vl:free";
         };
         enabledModels = [
           "deepseek/deepseek-v4.1-flash-1214"
           "z-ai/glm-5.3-flash"
           "anthropic/claude-haiku-5.5"
           "openai/gpt-6-luna-pro"
-          "~z-ai/glm-latest:free"
+          "nvidia/nemotron-3.5-super-vl:free"
         ];
         defaultProvider = "openrouter";
         defaultModel = "deepseek/deepseek-v4.1-flash-1214";
@@ -82,7 +82,7 @@
             scout.advertise = true;
             worker.advertise = true;
           };
-          defaultModel = "openrouter/~z-ai/glm-latest:free";
+          defaultModel = "openrouter/nvidia/nemotron-3.5-super-vl:free";
           defaultThinking = "low";
           maxThinking = "high";
         };
