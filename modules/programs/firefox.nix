@@ -37,6 +37,7 @@
           engines = {
             bing.metaData.hidden = true;
             duckduckgo.metaData.hidden = true;
+            mdn.metaData.hidden = true;
             perplexity.metaData.hidden = true;
             rakuten.metaData.hidden = true;
             wikipedia-ja.metaData.hidden = true;
