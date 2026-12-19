@@ -8,15 +8,5 @@
       };
     };
     wayland.windowManager.hyprland.settings.bind = [{ _args = [ "SUPER + space" (lib.generators.mkLuaInline "hl.dsp.exec_cmd('hyprlauncher')") ]; }];
-    xdg.desktopEntries = {
-      "nvim" = {
-        name = "Neovim";
-        noDisplay = true;
-      };
-      "yazi" = {
-        name = "Yazi File Manager";
-        noDisplay = true;
-      };
-    };
   };
 }

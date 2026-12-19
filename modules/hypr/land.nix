@@ -39,7 +39,6 @@
           };
           misc = {
             disable_hyprland_logo = true;
-            font_family = "Moralerspace Neon HW";
             focus_on_activate = true;
             middle_click_paste = false;
           };
@@ -52,7 +51,6 @@
           scrolling = {
             column_width = 0.65;
             explicit_column_widths = "0.65, 1.0";
-            wrap_swapcol = false;
           };
         };
         bind = [

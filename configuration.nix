@@ -18,6 +18,5 @@ in
       home.stateVersion = "26.11";
     };
   };
-  documentation.nixos.enable = false;
   system.stateVersion = "26.11";
 }

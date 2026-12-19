@@ -10,9 +10,5 @@
         }];
       };
     };
-    wayland.windowManager.hyprland.settings.layer_rule = [{
-      match.namespace = "hyprpaper";
-      animation = "fade";
-    }];
   };
 }
