@@ -7,7 +7,7 @@
     };
   };
   home-manager = { pkgs, lib, ... }:{
-    programs.fish.loginShellInit = ''start-hyprland'';
+    programs.fish.loginShellInit = "start-hyprland";
     wayland.windowManager.hyprland = {
       enable = true;
       settings = {
