@@ -88,56 +88,65 @@
         };
       };
     };
-    home.file.".pi/agent/pi-permissions.jsonc".text = builtins.toJSON {
-      defaultPolicy = {
-        bash = "ask";
-        mcp = "ask";
-        skills = "ask";
-        special = "ask";
-        tools = "ask";
+    home.file = {
+      ".pi/agent/pi-permissions.jsonc".text = builtins.toJSON {
+        defaultPolicy = {
+          bash = "ask";
+          mcp = "ask";
+          skills = "ask";
+          special = "ask";
+          tools = "ask";
+        };
+        bash = {
+          "awk *" = "allow";
+          "command -v *" = "allow";
+          "cd *" = "allow";
+          "echo *" = "allow";
+          "git branch --list" = "allow";
+          "git branch --show-current" = "allow";
+          "git diff *" = "allow";
+          "git diff" = "allow";
+          "git log *" = "allow";
+          "git log" = "allow";
+          "git show *" = "allow";
+          "git show" = "allow";
+          "git status *" = "allow";
+          "git status" = "allow";
+          "head *" = "allow";
+          "ls *" = "allow";
+          "make" = "allow";
+          "nix-shell -p *" = "allow";
+          "pwd" = "allow";
+          "sed *" = "allow";
+          "stat *" = "allow";
+          "tail *" = "allow";
+          "wc *" = "allow";
+          "which *" = "allow";
+        };
+        tools = {
+          ask_user_question = "allow";
+          edit = "allow";
+          find = "allow";
+          get_search_content = "allow";
+          grep = "allow";
+          insert = "allow";
+          ls = "allow";
+          outline = "allow";
+          read = "allow";
+          replace = "allow";
+          replace_match = "allow";
+          source_check = "allow";
+          subagents_enable = "allow";
+          subagents_status = "allow";
+          web_search = "allow";
+        };
       };
-      bash = {
-        "awk *" = "allow";
-        "command -v *" = "allow";
-        "cd *" = "allow";
-        "echo *" = "allow";
-        "git branch --list" = "allow";
-        "git branch --show-current" = "allow";
-        "git diff *" = "allow";
-        "git diff" = "allow";
-        "git log *" = "allow";
-        "git log" = "allow";
-        "git show *" = "allow";
-        "git show" = "allow";
-        "git status *" = "allow";
-        "git status" = "allow";
-        "head *" = "allow";
-        "ls *" = "allow";
-        "make" = "allow";
-        "nix-shell -p *" = "allow";
-        "pwd" = "allow";
-        "sed *" = "allow";
-        "stat *" = "allow";
-        "tail *" = "allow";
-        "wc *" = "allow";
-        "which *" = "allow";
-      };
-      tools = {
-        ask_user_question = "allow";
-        edit = "allow";
-        find = "allow";
-        get_search_content = "allow";
-        grep = "allow";
-        insert = "allow";
-        ls = "allow";
-        outline = "allow";
-        read = "allow";
-        replace = "allow";
-        replace_match = "allow";
-        source_check = "allow";
-        subagents_enable = "allow";
-        subagents_status = "allow";
-        web_search = "allow";
+      ".pi/extensions/subagent/config.json".text = builtins.toJSON {
+        globalConcurrencyLimit = 4;
+        parallel = {
+          concurrency = 2;
+          maxTasks = 8;
+        };
       };
     };
   };
